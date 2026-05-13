@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENAFOR — Saisie Temps Réel Interphases BOP | Professional Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛽</text></svg>">
+<base target="_blank">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">ENAFOR BOP SYSTEM</div>
+        <div style="margin-top: 10px; font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+            Initializing Real-Time Data Entry...
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- App Header -->
+    <div class="app-header">
+        <div class="app-brand">
+            <div class="app-logo">E</div>
+            <div>
+                <div class="app-title">INTERPHASE1</div>
+                <div class="app-subtitle">SHEET - DATA v2.0 PRO</div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="status-badge active">● LIVE SYSTEM</div>
+            <div class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode"></div>
+            <div class="window-controls">
+                <button class="window-btn minimize" title="Minimize">─</button>
+                <button class="window-btn maximize" title="Maximize">□</button>
+                <button class="window-btn" title="Close">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Title -->
+    <div class="main-title-section">
+        <h1 class="main-title">ENAFOR — Saisie Temps Réel Interphases BOP</h1>
+        <div class="main-subtitle">REAL-TIME BLOWOUT PREVENTER OPERATIONS DATA ENTRY SYSTEM</div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🛢️</div>
+            <div class="stat-label">Active Rigs</div>
+            <div class="stat-value" id="stat-rigs">51</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-label">Operations Today</div>
+            <div class="stat-value" id="stat-ops">12</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-label">Total Hours</div>
+            <div class="stat-value" id="stat-hours">48.5</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Tests Passed</div>
+            <div class="stat-value" id="stat-tests">100%</div>
+        </div>
+    </div>
+
+    <!-- Top Controls Panel -->
+    <div class="controls-panel">
+        <div class="control-group">
+            <label for="entry-date">📅 Date</label>
+            <input type="date" id="entry-date" value="2026-05-13">
+        </div>
+        <div class="control-group">
+            <label for="rig-select">🛢️ RIG</label>
+            <select id="rig-select">
+                <option value="ENF#06" selected>ENF#06</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="pusher-select">👷 Senior Tool Pusher</label>
+            <select id="pusher-select">
+                <option value="STP-001" selected>Senior Tool Pusher</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>📊 Status</label>
+            <div class="status-badge active">● OPERATIONAL</div>
+        </div>
+        <div class="control-group">
+            <label>🌡️ Pressure</label>
+            <div class="code-block" style="font-size: 14px; padding: 10px;">
+                5000 PSI / 10000 PSI
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+        <!-- Interphase Column -->
+        <div class="column-card">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <div class="section-header">INTERPHASE</div>
+            <div class="sub-header">INTER-PHASES</div>
+            <div class="interphase-list" id="interphase-list">
+                <!-- يتم تعبئته بواسطة JavaScript -->
+            </div>
+        </div>
+
+        <!-- Operations Column -->
+        <div class="column-card">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <div class="section-header">OPERATIONS</div>
+            <div class="sub-header">OPERATION</div>
+            <div class="operations-list" id="operations-list">
+                <div style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px;">
+                    <div style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;">🎯</div>
+                    <div style="font-family: 'Orbitron', sans-serif; font-size: 16px; margin-bottom: 10px;">
+                        SELECT AN INTERPHASE
+                    </div>
+                    <div style="font-size: 12px;">
+                        Click on a phase from the left panel to view operations
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Time Hours Column -->
+        <div class="column-card">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <div class="section-header">COMPENSATED TIME HOURS</div>
+            <div class="sub-header">COMPENSATES TIME HOURS</div>
+            <div class="time-sections">
+                <!-- BOP 5000 PSI -->
+                <div class="time-section">
+                    <div class="time-section-title">BOP 5000 PSI HRS</div>
+                    <div class="time-section-subtitle">
+                        <span>COMPENSATES TIME HOURS</span>
+                    </div>
+                    <div class="time-section-subtitle">
+                        <span>HRS</span>
+                        <span>TOT.H</span>
+                    </div>
+                    <div class="time-inputs" id="psi5000-inputs">
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-0">
+                            <input type="text" placeholder="0.0" id="psi5000-total-0">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-1">
+                            <input type="text" placeholder="0.0" id="psi5000-total-1">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-2">
+                            <input type="text" placeholder="0.0" id="psi5000-total-2">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-3">
+                            <input type="text" placeholder="0.0" id="psi5000-total-3">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-4">
+                            <input type="text" placeholder="0.0" id="psi5000-total-4">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-5">
+                            <input type="text" placeholder="0.0" id="psi5000-total-5">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi5000-6">
+                            <input type="text" placeholder="0.0" id="psi5000-total-6">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOP 10000 PSI -->
+                <div class="time-section">
+                    <div class="time-section-title">BOP 10000 PSI HRS</div>
+                    <div class="time-section-subtitle">
+                        <span>COMPENSATES TIME HOURS</span>
+                    </div>
+                    <div class="time-section-subtitle">
+                        <span>HRS</span>
+                        <span>TOT.H</span>
+                    </div>
+                    <div class="time-inputs" id="psi10000-inputs">
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-0">
+                            <input type="text" placeholder="0.0" id="psi10000-total-0">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-1">
+                            <input type="text" placeholder="0.0" id="psi10000-total-1">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-2">
+                            <input type="text" placeholder="0.0" id="psi10000-total-2">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-3">
+                            <input type="text" placeholder="0.0" id="psi10000-total-3">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-4">
+                            <input type="text" placeholder="0.0" id="psi10000-total-4">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-5">
+                            <input type="text" placeholder="0.0" id="psi10000-total-5">
+                        </div>
+                        <div class="time-row">
+                            <input type="text" placeholder="0.0" id="psi10000-6">
+                            <input type="text" placeholder="0.0" id="psi10000-total-6">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="bottom-controls">
+        <div class="bottom-left">
+            <button class="btn btn-info" id="btn-refresh">
+                <span>🔄</span> Refresh RowSource
+            </button>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 12px; font-weight: 600; color: var(--primary); font-family: 'Orbitron', sans-serif;">
+                    💾 Restore saved data
+                </span>
+                <select style="padding: 8px 12px; border: 2px solid var(--bg-dark-3); border-radius: var(--radius-md); background: var(--bg-dark-2); color: var(--text-primary); font-family: 'JetBrains Mono', monospace; min-width: 180px; outline: none;">
+                    <option>Select saved entry...</option>
+                </select>
+            </div>
+        </div>
+        <div class="bottom-right">
+            <button class="btn btn-primary" id="btn-confirm">
+                <span>✓</span> Confirm
+            </button>
+            <button class="btn btn-secondary" id="btn-edit">
+                <span>✎</span> Edit
+            </button>
+            <button class="btn btn-info" id="btn-copy">
+                <span>📋</span> Copy data
+            </button>
+            <button class="btn btn-danger" id="btn-delete">
+                <span>🗑</span> Delete
+            </button>
+            <button class="btn btn-primary" id="btn-save">
+                <span>💾</span> SAVE
+            </button>
+            <button class="btn btn-dark" id="btn-exit">
+                <span>🚪</span> EXIT
+            </button>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="data-table-container">
+        <div class="data-table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>📅 DATE</th>
+                        <th>🛢️ RIG</th>
+                        <th>👷 TOOL PUSHER</th>
+                        <th>🔧 INTERPHASE</th>
+                        <th>⚙️ OPERATION</th>
+                        <th>⚡ 5000 PSI HRS</th>
+                        <th>📊 5000 PSI TOT.H</th>
+                        <th>⚡ 10000 PSI HRS</th>
+                        <th>📊 10000 PSI TOT.H</th>
+                    </tr>
+                </thead>
+                <tbody id="data-table-body">
+                    <!-- يتم تعبئته بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="status-indicator">● SYSTEM ONLINE</span>
+            <span style="color: var(--text-muted);">|</span>
+            <span id="status-message">Ready — ENAFOR BOP Real-Time Data Entry System v2.0 PRO</span>
+        </div>
+        <div class="status-right">
+            <span>🖥️ HTML5 + CSS3 + JS</span>
+            <span style="color: var(--text-muted);">|</span>
+            <span>🔒 Local Storage</span>
+            <span style="color: var(--text-muted);">|</span>
+            <span>⚡ Real-Time</span>
+            <span style="color: var(--text-muted);">|</span>
+            <span>📡 ENAFOR Algeria</span>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                Modal content...
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">✓ OK</button>
+                <button class="btn btn-secondary" onclick="closeModal()">✕ Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
